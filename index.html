@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>企業跨境付款成本比較</title>
+  <style>
+:root{color-scheme:light;--bg:#f2f5f8;--ink:#172b3e;--muted:#596c7e;--line:#dce4eb;--blue:#235a91;--teal:#087f79;--gold:#c58a34;--white:#fff;--shadow:0 2px 8px #203d5810}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input,select{font:inherit}
+button,select{cursor:pointer}
+button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;padding:8px 13px;font-weight:600}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #60a5c7;outline-offset:2px}
+.topbar{height:70px;background:#132b40;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 max(4vw,24px);gap:16px}
+.brand,.exports,.scenario,.scenario-buttons,.section-head,.legend,.pair{display:flex;align-items:center;gap:10px}
+.brandmark{display:grid;place-items:center;width:38px;height:38px;background:#20a297;border-radius:11px;font-size:25px;font-weight:700}
+.brand strong,.brand small{display:block;line-height:1.3}
+.brand strong{font-size:18px}.brand small{font-size:10px;letter-spacing:2px;color:#a8c5d6}
+.exports button{background:#233d52;color:#e9f4fc;border-color:#496173;font-size:13px}
+main{max-width:1500px;margin:auto;padding:24px max(3vw,20px) 40px}
+.hero{background:linear-gradient(115deg,#18364e,#235778 70%,#226c70);color:#fff;border-radius:18px;padding:26px 30px 23px;box-shadow:var(--shadow);margin-bottom:22px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:1.8px;color:var(--teal)}
+.hero .eyebrow{color:#a9e5df;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:#52d1ba}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,42px);line-height:1.25;margin:8px 0;font-weight:700;letter-spacing:.5px}
+.hero p{color:#d7e7ef}.scenario{margin-top:20px;flex-wrap:wrap}.scenario>span{font-size:13px;color:#b9d5e2;font-weight:600}
+.scenario-buttons{flex-wrap:wrap}.scenario button{background:#ffffff12;color:#e8f5fa;border-color:#ffffff45;font-size:13px}
+.scenario button.active,.scenario button:hover{background:#fff;color:#18364e;border-color:#fff}
+.scenario{display:block;margin-top:20px}
+.scenario>span{display:block;margin-bottom:8px}
+.scenario-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.scenario button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:3px;padding:12px 14px;border:1px solid #ffffff45;border-radius:10px;min-width:0}
+.scenario button b{font-size:13px}
+.scenario button strong{font-size:19px;line-height:1.3;font-variant-numeric:tabular-nums}
+.scenario button small{font-size:12px;color:#c6dce7;font-weight:400}
+.scenario button.active{box-shadow:inset 0 0 0 2px #53c6b6}
+.scenario button.active small,.scenario button:hover small{color:#486172}
+.scenario-note{margin-top:10px;font-size:13px;color:#d9edf1}
+.demo-tools{margin-top:18px;border-top:1px solid #ffffff30;padding-top:12px}
+.demo-tools>summary{font-size:13px;color:#d9edf1;font-weight:600}
+.provider-settings{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}
+.provider-settings>summary{font-weight:700;color:var(--blue);margin-bottom:10px}
+.inputs>h2{margin-bottom:5px}
+.reset-base{font-size:13px;color:var(--blue);margin-bottom:3px}
+.quote-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quote-card{padding:17px;border:1px solid var(--line);border-radius:11px;background:#f6f8fa}
+.quote-card.recommended{background:#e9f5f1;border-color:#8bc5b7}
+.quote-card h3{margin-bottom:4px}
+.quote-card strong{display:block;font-size:clamp(20px,2.2vw,30px);line-height:1.3;margin:8px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.quote-card p{font-size:13px;color:var(--muted)}
+.summary{margin-top:17px;border-top:1px solid #ffffff30;padding-top:13px;color:#d9edf1;font-size:14px}
+.workspace{display:grid;grid-template-columns:280px minmax(0,1fr);gap:20px;align-items:start}
+.content{display:grid;gap:18px;min-width:0}
+.panel,.kpi{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.panel{padding:22px;min-width:0}
+.inputs{padding:18px}.inputs>summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.inputs>summary:before{content:'☷';color:var(--teal);margin-right:6px}.inputs>summary span{font-size:11px;font-weight:400;color:var(--muted);margin-left:auto}
+fieldset{border:0;border-top:1px solid var(--line);padding:14px 0 0;margin:16px 0 0;min-width:0}
+legend{font-weight:700;color:var(--blue);padding:0 8px 0 0}
+label{display:block;font-size:13px;font-weight:600;color:#354b5e;margin-bottom:10px;min-width:0}
+input,select{width:100%;border:1px solid #cdd9e2;border-radius:7px;background:#fff;color:var(--ink);padding:8px 9px;min-width:0}
+label input,label select{margin-top:4px}small,.muted{color:var(--muted)}small{font-size:12px}.pair{align-items:start}.pair>*{flex:1;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:16px;min-height:125px;border-top:3px solid var(--blue)}
+.kpi:first-child{border-top-color:var(--teal)}.kpi:last-child{border-top-color:var(--gold)}
+.kpi .label{font-size:12px;color:var(--muted);font-weight:600}.kpi strong{display:block;font-size:clamp(17px,1.8vw,26px);line-height:1.3;margin:8px 0;color:var(--ink);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi small{display:block;line-height:1.45}
+.section-head{justify-content:space-between;align-items:center;margin-bottom:15px;flex-wrap:wrap}
+h2{font-size:21px;line-height:1.35;margin-top:4px}h3{font-size:16px;margin-bottom:6px}
+.unit{font-size:11px;font-weight:700;color:var(--muted);background:#eff3f6;border-radius:6px;padding:4px 9px}
+.legend{flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.principal{background:#8ca8bf}.spread{background:var(--gold)}.fees{background:var(--teal)}.bankline{background:var(--blue)}.stableline{background:var(--teal)}
+.bar-row{margin:14px 0}.bar-label{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:600;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.bar-track{height:23px;background:#eef2f5;border-radius:6px;overflow:hidden;display:flex}
+.bar-track i{display:block;height:100%}.bar-note{font-size:12px;color:var(--muted);margin-top:4px}
+.formula{margin-top:17px;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+summary{cursor:pointer}.formula summary{color:var(--blue);font-weight:600}.formula p{margin:8px 0;overflow-wrap:anywhere}
+#sensitivity{width:auto;max-width:160px;font-size:13px}
+.muted{font-size:13px;margin:0 0 12px}
+#sensitivityChart svg{display:block;width:100%;height:auto;overflow:visible}
+.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;text-align:left;font-variant-numeric:tabular-nums}
+th{background:#f0f4f7;color:#465b6e;font-size:12px;white-space:nowrap}
+th,td{padding:10px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input{width:100px;padding:6px}.reconcile{min-width:850px}.reconcile td:nth-child(n+5){white-space:nowrap}
+.badge{display:inline-block;border-radius:20px;padding:3px 9px;background:#e4f3ef;color:#08685e;font-size:12px;font-weight:600}
+.warn{background:#fff0d9;color:#8a4d05}.bad{color:#a52b25;font-weight:700}
+.governance-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+article{padding:15px;background:#f3f6f9;border-radius:10px}article p{font-size:13px;color:var(--muted)}
+.stateflow{background:#e8f3f1;color:#195d58;padding:12px;border-radius:8px;font-size:13px;font-weight:600;margin-bottom:12px}.stateflow b{padding:0 4px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:25px}
+#error{background:#fff0dd;color:#874500;border-radius:10px;padding:12px}
+[hidden]{display:none!important}
+@media(max-width:1100px){.workspace{grid-template-columns:245px minmax(0,1fr);gap:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:17px}}
+@media(max-width:760px){main{padding:14px}.topbar{height:auto;min-height:66px;padding:12px 14px;flex-wrap:wrap}.hero{padding:20px}.workspace{grid-template-columns:1fr}.governance-grid{grid-template-columns:1fr}.kpi{min-height:105px}.exports button{padding:6px 9px}}
+@media(max-width:900px){.scenario-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+</style>
+  
+  
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark" aria-hidden="true">↗</span><div><strong>跨境付款工作台</strong><small>SETTLEMENT LAB</small></div></div>
+    <div class="exports"><button id="json">↓ 匯出 JSON</button><button id="csv">↓ 匯出 CSV</button></div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> 財務試算 · PoC</div>
+      <h1>跨境付款成本比較</h1>
+      <p>輸入海外供應商應收到的美元金額，即可比較銀行與穩定幣付款的預估支出和到帳時間。</p>
+      <div id="summary" class="summary"></div>
+    </section>
+    <div class="workspace">
+      <aside>
+        <section class="panel inputs">
+          <h2>客戶付款資料</h2>
+          <p class="muted">填寫收款目標與預計付款時間，結果會即時更新。</p>
+          <button type="button" id="resetBase" class="reset-base">重設基本情境</button>
+          <form id="params">
+            <fieldset><legend>共同基準</legend>
+              <label>供應商實收金額（USD）<input name="target" type="number" min="0.01" step="any" required></label>
+              <label>付款基準時間<input name="timestamp" type="datetime-local" required></label>
+            </fieldset>
+            <details class="provider-settings">
+              <summary>業者報價設定</summary>
+              <p class="muted">由服務提供者維護匯率、費用及時間假設。展開可檢視或調整 PoC 報價。</p>
+              <fieldset><legend>匯率基準</legend>
+                <label>TWD / USD 中間價<input name="mid" type="number" min="0.0001" step="any" required></label>
+              </fieldset>
+            <fieldset><legend>銀行跨境匯款</legend>
+              <label>匯率輸入方式<select name="bankMode"><option value="bps">中間價 + 匯差（bps）</option><option value="rate">直接輸入匯率</option></select></label>
+              <label id="bpsField">匯差（bps）<input name="bankBps" type="number" min="0" step="any"></label>
+              <label id="rateField" hidden>銀行購匯匯率<input name="bankRate" type="number" min="0.0001" step="any"></label>
+              <div class="pair"><label>電匯手續費<input name="bankFee" type="number" min="0" step="any"></label><label>幣別<select name="bankFeeCurrency"><option>TWD</option><option>USD</option></select></label></div>
+              <label>中轉行預扣（USD，選填）<input name="intermediary" type="number" min="0" step="any"></label>
+              <label>預估入帳（小時）<input name="bankHours" type="number" min="0" step="any"></label>
+              <small>24 小時為一個估算日，營業日及假日請自行換算。</small>
+            </fieldset>
+            <fieldset><legend>穩定幣跨境付款</legend>
+              <label>穩定幣兌現價（USD / 枚）<input name="price" type="number" min="0.01" step="any"></label>
+              <label>Gas / 網路費（USD）<input name="gas" type="number" min="0" step="any"></label>
+              <div class="pair"><label>出金費率（%）<input name="offRate" type="number" min="0" max="99.99" step="any"></label><label>固定費（USD）<input name="offFixed" type="number" min="0" step="any"></label></div>
+              <label>鏈上確認（分鐘）<input name="confirmMinutes" type="number" min="0" step="any"></label>
+              <label>法幣入帳緩衝（小時）<input name="fiatHours" type="number" min="0" step="any"></label>
+              <small>假設以每枚 1 USD 購入，兌現價反映折價或溢價。</small>
+            </fieldset>
+            </details>
+          </form>
+        </section>
+      </aside>
+      <div class="content">
+        <div id="error" role="alert" hidden></div>
+        <section class="panel quote-results">
+          <div class="section-head"><div><div class="eyebrow">PAYMENT QUOTE</div><h2>付款方案比較</h2></div><span class="unit">預估報價</span></div>
+          <p class="muted">兩種方案皆以供應商達到相同實收金額為基準。</p>
+          <div id="quoteCards" class="quote-cards" aria-live="polite"></div>
+        </section>
+        <section aria-label="核心指標" id="kpis" class="kpis"></section>
+        <section class="panel chart-panel">
+          <div class="section-head"><div><div class="eyebrow">01 / COST</div><h2>總支出成本拆解</h2></div><span class="unit">TWD</span></div>
+          <div id="costChart"></div>
+          <div class="legend"><span><i class="principal"></i>中間價本金</span><span><i class="spread"></i>匯差／折價</span><span><i class="fees"></i>各項費用</span></div>
+          <details class="formula"><summary>試算公式與反推明細</summary><div id="formulas"></div></details>
+        </section>
+        <section class="panel chart-panel">
+          <div class="section-head"><div><div class="eyebrow">02 / SENSITIVITY</div><h2>成本敏感度</h2></div>
+            <select id="sensitivity" aria-label="敏感度變數"><option value="price">穩定幣價格</option><option value="bps">銀行匯差</option></select>
+          </div>
+          <p class="muted" id="sensNote"></p><div id="sensitivityChart"></div>
+          <div class="legend"><span><i class="bankline"></i>銀行匯款</span><span><i class="stableline"></i>穩定幣付款</span></div>
+        </section>
+        <section id="matrixPanel" class="panel"><div class="section-head"><div><div class="eyebrow">03 / MATRIX</div><h2>雙金額 × 折價矩陣</h2></div></div><p class="muted">沿用目前費用與匯率，比較實收 1,000／10,000 USD 與兌現價 1.00／0.98 USD 的四種組合。</p><div class="table-wrap"><table><thead><tr><th>實收 USD</th><th>兌現價</th><th>銀行 TWD</th><th>穩定幣 TWD</th><th>銀行 − 穩定幣</th><th>排序第一</th></tr></thead><tbody id="matrixBody"></tbody></table></div></section>
+        <section class="panel">
+          <div class="section-head"><div><div class="eyebrow">04 / RECONCILIATION</div><h2>人工報價核對</h2></div><button id="addRow">＋ 新增紀錄</button></div>
+          <p class="muted">輸入兩條路徑的人工總支出。相對誤差以人工報價為分母，超過 1% 標示異常。</p>
+          <div class="table-wrap"><table class="reconcile"><thead><tr><th>實收 USD</th><th>兌現價</th><th>銀行人工 TWD</th><th>穩定幣人工 TWD</th><th>系統總支出<br>銀行／穩定幣</th><th>絕對誤差 TWD<br>銀行／穩定幣</th><th>相對誤差 %<br>銀行／穩定幣</th><th>排序核對</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+        </section>
+        <section class="panel governance">
+          <div class="eyebrow">05 / GOVERNANCE</div><h2>時間戳記與對帳治理</h2>
+          <div class="governance-grid">
+            <article><h3>鏈上交易確認</h3><p>由區塊鏈節點或錢包服務商回報。記錄交易雜湊、區塊高度、確認數與確認時間。可信度取決於節點及確認門檻，仍有重組與地址錯誤風險。</p></article>
+            <article><h3>供應商銀行帳戶入帳</h3><p>由供應商往來銀行或收款水單證明。記錄銀行入帳時間、實收金額、幣別與核銷憑證。水單可能延遲，須核對扣費及付款參考碼。</p></article>
+          </div>
+          <div class="stateflow">已廣播 <b>→</b> 鏈上確認 <b>→</b> 兌現處理 <b>→</b> 銀行入帳核銷</div>
+          <p class="muted">各狀態分別保存事件時間、來源、識別碼與回報時間。重複回報以事件識別碼去重，入帳金額核對後才完成核銷。</p>
+        </section>
+      </div>
+    </div>
+    <footer>試算資料僅供核對 · 不含稅務、合規審查延遲及即時市場滑點</footer>
+  </main>
+<script>
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.SettlementEngine = factory();
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const defaults = {
+    target: 10000, mid: 32.5, timestamp: '', bankMode: 'bps', bankBps: 45,
+    bankRate: 32.65, bankFee: 800, bankFeeCurrency: 'TWD', intermediary: 15,
+    bankHours: 48, price: 1, gas: 3, offRate: 0.5, offFixed: 5,
+    confirmMinutes: 15, fiatHours: 12
+  };
+  function validate(p) {
+    for (const key of ['target','mid','bankRate','price']) {
+      if (!Number.isFinite(p[key]) || p[key] <= 0) throw new Error('金額、匯率與價格必須大於零');
+    }
+    for (const key of ['bankBps','bankFee','intermediary','bankHours','gas','offRate','offFixed','confirmMinutes','fiatHours']) {
+      if (!Number.isFinite(p[key]) || p[key] < 0) throw new Error('費用及時間不可為負數');
+    }
+    if (p.offRate >= 100) throw new Error('出金費率必須小於 100%');
+    if (!['bps','rate'].includes(p.bankMode) || !['TWD','USD'].includes(p.bankFeeCurrency)) throw new Error('參數類型無效');
+  }
+  function bankQuote(p) {
+    validate(p);
+    const rate = p.bankMode === 'bps' ? p.mid * (1 + p.bankBps / 10000) : p.bankRate;
+    const purchaseUSD = p.target + p.intermediary + (p.bankFeeCurrency === 'USD' ? p.bankFee : 0);
+    const fixedTWD = p.bankFeeCurrency === 'TWD' ? p.bankFee : 0;
+    const principal = p.target * p.mid;
+    const spread = purchaseUSD * (rate - p.mid);
+    const fees = (purchaseUSD - p.target) * p.mid + fixedTWD;
+    return { rate, purchaseUSD, principal, spread, fees, total: purchaseUSD * rate + fixedTWD, hours: p.bankHours };
+  }
+  function stableQuote(p) {
+    validate(p);
+    // Off-ramp percentage and fixed USD fee are deducted from gross redemption.
+    const grossUSD = (p.target + p.offFixed) / (1 - p.offRate / 100);
+    // One token redeems for the quoted USD price; gas is an additional USD expense.
+    const tokens = grossUSD / p.price;
+    const purchaseUSD = tokens + p.gas;
+    const principal = p.target * p.mid;
+    const discount = (tokens - grossUSD) * p.mid;
+    const fees = (grossUSD - p.target + p.gas) * p.mid;
+    return { grossUSD, tokens, purchaseUSD, principal, spread: discount, fees, total: purchaseUSD * p.mid, hours: p.confirmMinutes / 60 + p.fiatHours };
+  }
+  function compare(p) {
+    const bank = bankQuote(p), stable = stableQuote(p);
+    const delta = bank.total - stable.total;
+    const winner = Math.abs(delta) < 0.005 ? 'tie' : delta > 0 ? 'stable' : 'bank';
+    // Solve stable total = bank total for the redemption price.
+    const denominator = bank.total / p.mid - p.gas;
+    const breakPrice = denominator > 0 ? stable.grossUSD / denominator : null;
+    const breakBps = ((stable.total - (bank.purchaseUSD * p.mid + (p.bankFeeCurrency === 'TWD' ? p.bankFee : 0))) / (bank.purchaseUSD * p.mid)) * 10000;
+    return { bank, stable, delta, winner, breakPrice, breakBps, hoursDelta: bank.hours - stable.hours };
+  }
+  function matrix(p) {
+    return [1000,10000].flatMap(target => [1,0.98].map(price => {
+      const result = compare({ ...p, target, price });
+      return { target, price, bank: result.bank.total, stable: result.stable.total, delta: result.delta, winner: result.winner };
+    }));
+  }
+  function reconcile(p, row) {
+    const q = compare({ ...p, target: row.target, price: row.price });
+    const validBank = Number.isFinite(row.bankActual) && row.bankActual > 0;
+    const validStable = Number.isFinite(row.stableActual) && row.stableActual > 0;
+    const error = (actual, predicted, valid) => valid ? { absolute: Math.abs(actual - predicted), relative: Math.abs(actual - predicted) / actual * 100 } : null;
+    const bankError = error(row.bankActual, q.bank.total, validBank);
+    const stableError = error(row.stableActual, q.stable.total, validStable);
+    const actualWinner = validBank && validStable ? (Math.abs(row.bankActual - row.stableActual) < 0.005 ? 'tie' : row.bankActual > row.stableActual ? 'stable' : 'bank') : null;
+    return { bankError, stableError, actualWinner, consistent: actualWinner === null ? null : actualWinner === q.winner, systemWinner: q.winner, bank: q.bank.total, stable: q.stable.total };
+  }
+  return { defaults, validate, bankQuote, stableQuote, compare, matrix, reconcile };
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const E = SettlementEngine;
+  const $ = id => document.getElementById(id);
+  const form = $('params');
+  const money = n => Number(n).toLocaleString('zh-TW', { maximumFractionDigits: 2 });
+  const fixed = (n, digits = 2) => Number(n).toFixed(digits);
+  const names = { bank: '銀行匯款', stable: '穩定幣付款', tie: '成本相同' };
+  const localTime = () => {
+    const d = new Date();
+    return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+  };
+  const initial = { ...E.defaults, timestamp: localTime() };
+  let rows = [
+    { target: 1000, price: 1, bankActual: '', stableActual: '' },
+    { target: 10000, price: 0.98, bankActual: '', stableActual: '' }
+  ];
+  function fill(p) {
+    for (const [key, value] of Object.entries(p)) if (form.elements.namedItem(key)) form.elements.namedItem(key).value = value;
+  }
+  function params() {
+    const p = {};
+    for (const key of Object.keys(initial)) {
+      const value = form.elements.namedItem(key).value;
+      p[key] = ['timestamp','bankMode','bankFeeCurrency'].includes(key) ? value : value === '' ? (key === 'intermediary' ? 0 : NaN) : Number(value);
+    }
+    E.validate(p);
+    if (!p.timestamp) throw new Error('請填寫付款基準時間');
+    return p;
+  }
+  function resetBase() {
+    fill({ target: 10000, price: 1 });
+    render();
+  }
+  function costChart(q) {
+    const items = [['銀行匯款', q.bank], ['穩定幣付款', q.stable]];
+    const max = Math.max(...items.map(([,v]) => v.principal + Math.max(0,v.spread) + v.fees), 1);
+    $('costChart').innerHTML = items.map(([label,v]) => {
+      const parts = [['principal',v.principal,'中間價本金'],['spread',v.spread,'匯差／折價'],['fees',v.fees,'費用']];
+      const negative = v.spread < 0 ? ' · 匯差／折價調整 −' + money(-v.spread) + ' TWD' : '';
+      return '<div class="bar-row"><div class="bar-label"><span>' + label + '</span><strong>NT$ ' + money(v.total) + '</strong></div><div class="bar-track">' +
+        parts.filter(([,n]) => n > 0).map(([cls,n,label]) => '<i class="' + cls + '" style="width:' + n/max*100 + '%" title="' + label + ' NT$ ' + money(n) + '"></i>').join('') +
+        '</div><div class="bar-note">本金 ' + money(v.principal) + ' · 匯差／折價 ' + money(v.spread) + ' · 費用 ' + money(v.fees) + negative + '</div></div>';
+    }).join('');
+  }
+  function sensitivity(p) {
+    const mode = $('sensitivity').value;
+    const low = mode === 'price' ? 0.90 : 0;
+    const high = mode === 'price' ? 1.02 : Math.max(100, p.bankBps * 2, 150);
+    const points = Array.from({ length: 61 }, (_,i) => {
+      const x = low + (high-low)*i/60;
+      const q = E.compare(mode === 'price' ? { ...p, price:x } : { ...p, bankMode:'bps', bankBps:x });
+      return { x, bank:q.bank.total, stable:q.stable.total };
+    });
+    const values = points.flatMap(v => [v.bank,v.stable]);
+    const min = Math.min(...values), max = Math.max(...values);
+    const pad = Math.max((max-min)*0.12, 1);
+    const ymin = min-pad, ymax = max+pad;
+    const X = x => 83 + (x-low)/(high-low)*510;
+    const Y = y => 173 - (y-ymin)/(ymax-ymin)*148;
+    let svg = '<svg viewBox="0 0 620 212" role="img" aria-label="兩條路徑總臺幣支出敏感度圖">';
+    for (let i=0;i<=4;i++) {
+      const y = ymin + (ymax-ymin)*i/4, yy = Y(y);
+      svg += '<line x1="83" x2="593" y1="'+yy+'" y2="'+yy+'" stroke="#dce4eb" stroke-dasharray="3 3"/><text x="76" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="#596c7e">'+Math.round(y).toLocaleString('en-US')+'</text>';
+    }
+    for (let i=0;i<=4;i++) {
+      const x=low+(high-low)*i/4;
+      svg += '<text x="'+X(x)+'" y="193" text-anchor="middle" font-size="11" fill="#596c7e">'+(mode === 'price' ? fixed(x) : Math.round(x)+' bps')+'</text>';
+    }
+    for (const [key,color] of [['bank','#235a91'],['stable','#087f79']]) {
+      svg += '<polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-linejoin="round" points="'+points.map(v => X(v.x)+','+Y(v[key])).join(' ')+'"/>';
+    }
+    const q=E.compare(p);
+    const cross=mode === 'price' ? q.breakPrice : q.breakBps;
+    if (cross !== null && cross >= low && cross <= high) {
+      svg += '<line x1="'+X(cross)+'" x2="'+X(cross)+'" y1="25" y2="173" stroke="#c58a34" stroke-width="2" stroke-dasharray="4 3"/>';
+    }
+    $('sensitivityChart').innerHTML=svg+'</svg>';
+    $('sensNote').textContent = '固定實收 USD '+money(p.target)+'，縱軸為 TWD。'+(mode === 'bps' ? '此圖使用 bps 匯率模式。' : '價格範圍為 0.90–1.02 USD。')+
+      (cross !== null && cross >= low && cross <= high ? ' 黃色虛線為成本交叉點。' : ' 此範圍內無成本交叉點。');
+  }
+  function formulas(p,q) {
+    const b=q.bank,s=q.stable;
+    $('formulas').innerHTML =
+      '<p><b>銀行</b> · 購匯匯率 '+fixed(b.rate,4)+' TWD/USD</p>'+
+      '<p>需購美元 = '+money(p.target)+' + '+money(p.intermediary)+'（中轉預扣）'+(p.bankFeeCurrency==='USD'?' + '+money(p.bankFee)+'（電匯費）':'')+' = '+money(b.purchaseUSD)+' USD</p>'+
+      '<p>總支出 = '+money(b.purchaseUSD)+' × '+fixed(b.rate,4)+(p.bankFeeCurrency==='TWD'?' + '+money(p.bankFee):'')+' = NT$ '+money(b.total)+'</p>'+
+      '<p><b>穩定幣</b> · 毛額 = ('+money(p.target)+' + '+money(p.offFixed)+') ÷ (1 − '+money(p.offRate)+'%) = '+money(s.grossUSD)+' USD</p>'+
+      '<p>需購枚數 = '+money(s.grossUSD)+' ÷ '+fixed(p.price,4)+' = '+money(s.tokens)+' 枚；另付網路費 '+money(p.gas)+' USD。</p>'+
+      '<p>總支出 = ('+money(s.tokens)+' × 1 + '+money(p.gas)+') × '+money(p.mid)+' = NT$ '+money(s.total)+'</p>'+
+      '<p>到帳時間 = 鏈上 '+money(p.confirmMinutes)+' 分鐘 ÷ 60 + 法幣緩衝 '+money(p.fiatHours)+' 小時。</p>';
+  }
+  function renderRows(p) {
+    $('rows').innerHTML = rows.map((r,i) => {
+      let result;
+      try { result=E.reconcile(p,r); } catch { result=null; }
+      const err = e => e ? money(e.absolute) : '—';
+      const pct = e => e ? '<span class="'+(e.relative>1?'bad':'')+'">'+fixed(e.relative)+'%</span>' : '—';
+      const input = (key,min,step) => '<input aria-label="紀錄 '+(i+1)+' '+key+'" data-row="'+i+'" data-key="'+key+'" type="number" min="'+min+'" step="'+step+'" value="'+(r[key] === '' ? '' : Number(r[key]))+'">';
+      return '<tr><td>'+input('target',0.01,'any')+'</td><td>'+input('price',0.01,'any')+'</td><td>'+input('bankActual',0.01,'any')+'</td><td>'+input('stableActual',0.01,'any')+'</td>'+
+        '<td>'+(result?money(result.bank)+' / '+money(result.stable):'參數無效')+'</td>'+
+        '<td>'+(result?err(result.bankError)+' / '+err(result.stableError):'—')+'</td>'+
+        '<td>'+(result?pct(result.bankError)+' / '+pct(result.stableError):'—')+'</td>'+
+        '<td>'+(result && result.consistent !== null ? '<span class="badge '+(result.consistent?'':'warn')+'">'+(result.consistent?'一致':'排序異常')+'</span>' : '待核對')+'</td>'+
+        '<td><button data-remove="'+i+'" aria-label="刪除紀錄">刪除</button></td></tr>';
+    }).join('');
+  }
+  function render() {
+    $('bpsField').hidden = form.elements.bankMode.value !== 'bps';
+    $('rateField').hidden = form.elements.bankMode.value !== 'rate';
+    try {
+      const p=params(), q=E.compare(p);
+      $('error').hidden=true;
+      $('summary').textContent='目前情境　實收 USD '+money(p.target)+'　·　穩定幣 '+fixed(p.price,2)+' USD　·　中間價 '+money(p.mid)+' TWD/USD　·　基準 '+p.timestamp.replace('T',' ');
+      const arrival = hours => {
+        const date = new Date(new Date(p.timestamp).getTime()+hours*3600000);
+        return Number.isFinite(date.getTime()) ? date.toLocaleString('zh-TW', {year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}) : '時間待確認';
+      };
+      $('quoteCards').innerHTML=[['bank','銀行跨境匯款',q.bank],['stable','穩定幣跨境付款',q.stable]].map(([key,label,quote])=>
+        '<article class="quote-card '+(q.winner===key?'recommended':'')+'"><h3>'+label+'</h3>'+
+        (q.winner===key?'<span class="badge">最低成本</span>':q.winner==='tie'?'<span class="badge">成本相同</span>':'<span class="unit">比較方案</span>')+
+        '<strong>NT$ '+money(quote.total)+'</strong><p>預估到帳 '+money(quote.hours)+' 小時後</p><p>'+arrival(quote.hours)+'</p></article>'
+      ).join('');
+      const pct=Math.abs(q.delta)/Math.max(q.bank.total,q.stable.total)*100;
+      const time=Math.abs(q.hoursDelta);
+      const cards=[
+        ['最低成本路徑',names[q.winner], 'NT$ '+money(Math.min(q.bank.total,q.stable.total))],
+        ['臺幣價差','NT$ '+money(Math.abs(q.delta)),fixed(pct)+'% · 以較高支出為基準'],
+        ['預估到帳時間差',money(time)+' 小時',time<0.005?'兩路徑時間相同':(q.hoursDelta>0?'穩定幣較快':'銀行較快')],
+        ['成本翻盤臨界價',q.breakPrice===null?'無有效交點':'$ '+fixed(q.breakPrice,4),'穩定幣兌現價；低於此價時銀行較便宜']
+      ];
+      $('kpis').innerHTML=cards.map(([label,value,note])=>'<article class="kpi"><div class="label">'+label+'</div><strong>'+value+'</strong><small>'+note+'</small></article>').join('');
+      costChart(q); sensitivity(p); formulas(p,q); renderRows(p);
+      $('matrixBody').innerHTML=E.matrix(p).map(r=>'<tr><td>'+money(r.target)+'</td><td>'+fixed(r.price)+'</td><td>'+money(r.bank)+'</td><td>'+money(r.stable)+'</td><td>'+money(r.delta)+'</td><td><span class="badge">'+names[r.winner]+'</span></td></tr>').join('');
+    } catch (e) {
+      $('error').textContent=e.message; $('error').hidden=false;
+    }
+  }
+  function exportData(format) {
+    try {
+      const p=params(), q=E.compare(p);
+      const data={ version:1, exportedAt:new Date().toISOString(), parameters:p, comparison:q, matrix:E.matrix(p),
+        reconciliations:rows.map(r=>({ ...r, result:(()=>{try{return E.reconcile(p,r)}catch{return null}})() })) };
+      let content, type;
+      if (format==='json') { content=JSON.stringify(data,null,2); type='application/json'; }
+      else {
+        const entries=[['類型','實收USD','兌現價','銀行TWD','穩定幣TWD','排序第一','銀行人工TWD','穩定幣人工TWD','銀行絕對誤差','穩定幣絕對誤差','銀行相對誤差%','穩定幣相對誤差%','排序一致','付款基準時間','參數JSON']];
+        entries.push(['目前試算',p.target,p.price,q.bank.total,q.stable.total,names[q.winner],'','','','','','','',p.timestamp,JSON.stringify(p)]);
+        data.matrix.forEach(r=>entries.push(['矩陣',r.target,r.price,r.bank,r.stable,names[r.winner]]));
+        data.reconciliations.forEach(r=>entries.push(['核對',r.target,r.price,r.result?.bank,r.result?.stable,r.result?names[r.result.systemWinner]:'',r.bankActual,r.stableActual,r.result?.bankError?.absolute,r.result?.stableError?.absolute,r.result?.bankError?.relative,r.result?.stableError?.relative,r.result?.consistent]));
+        content='\ufeff'+entries.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n'); type='text/csv;charset=utf-8';
+      }
+      const url=URL.createObjectURL(new Blob([content],{type}));
+      const a=document.createElement('a'); a.href=url; a.download='settlement-'+p.timestamp.replace(/[:T]/g,'-')+'.'+format;
+      document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),1000);
+    } catch(e) { $('error').textContent=e.message; $('error').hidden=false; }
+  }
+  $('resetBase').addEventListener('click',resetBase);
+  form.addEventListener('input',render);
+  form.addEventListener('submit',e=>e.preventDefault());
+  $('sensitivity').addEventListener('change',()=>{try{sensitivity(params())}catch{}});
+  $('addRow').addEventListener('click',()=>{let p;try{p=params()}catch{return} rows.push({target:p.target,price:p.price,bankActual:'',stableActual:''});renderRows(p);});
+  $('rows').addEventListener('change',e=>{
+    const el=e.target;
+    if (el.dataset.key) { rows[Number(el.dataset.row)][el.dataset.key]=el.value===''?'':Number(el.value); try{renderRows(params())}catch{} }
+  });
+  $('rows').addEventListener('click',e=>{
+    if (e.target.dataset.remove !== undefined) {rows.splice(Number(e.target.dataset.remove),1);try{renderRows(params())}catch{}}
+  });
+  $('json').addEventListener('click',()=>exportData('json'));
+  $('csv').addEventListener('click',()=>exportData('csv'));
+  fill(initial); render();
+})();
+
+</script>
+</body>
+</html>
